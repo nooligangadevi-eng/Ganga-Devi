@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ganga Devi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f2ec;
+    --ink: #1a1714;
+    --muted: #7a7470;
+    --accent: #b08d6e;
+    --line: rgba(26,23,20,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 300;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 4rem; right: 4rem;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .hero-left { padding-right: 4rem; }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-bio {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+    transition: gap 0.3s;
+  }
+  .hero-cta:hover { gap: 1.6rem; }
+  .hero-cta span { font-size: 1rem; }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.5s forwards;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 320px; height: 420px;
+  }
+  .visual-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line);
+  }
+  .visual-inner {
+    position: absolute;
+    inset: 20px;
+    background: linear-gradient(145deg, #e8e0d4, #d4c9b8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .visual-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: rgba(26,23,20,0.08);
+    line-height: 1;
+    user-select: none;
+  }
+  .visual-tag {
+    position: absolute;
+    bottom: -1px; left: 20px;
+    background: var(--cream);
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-bottom: none;
+  }
+  .visual-dot {
+    position: absolute;
+    top: 20px; right: -12px;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* SECTION SHARED */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+  section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 4rem; right: 4rem;
+    height: 1px;
+    background: var(--line);
+  }
+  section:last-of-type::after { display: none; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .fact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  .skill-card {
+    padding: 2.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card:nth-child(3n) { border-right: none; }
+  .skill-card:nth-child(n+4) { border-bottom: none; }
+  .skill-card:hover { background: rgba(176,141,110,0.04); }
+  .skill-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--accent);
+    opacity: 0.6;
+    margin-bottom: 1.5rem;
+  }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+  }
+  .skill-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* PROJECTS */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .project-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: padding-left 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-item:first-child { border-top: 1px solid var(--line); }
+  .project-item:hover { padding-left: 1rem; }
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+  .project-info {}
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+  .project-tags {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateX(-8px);
+  }
+  .project-item:hover .project-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: end;
+  }
+  .contact-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 2.5rem;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+  .social-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .social-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.3s;
+  }
+  .social-item:first-child { border-top: 1px solid var(--line); }
+  .social-item:hover { padding-left: 0.8rem; }
+  .social-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .social-handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .footer-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 2rem; }
+    section::after { left: 2rem; right: 2rem; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ganga Devi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Student &amp; Developer</p>
+    <h1 class="hero-name">Ganga<br /><em>Devi</em></h1>
+    <p class="hero-bio">Crafting thoughtful digital experiences through clean code and considered design. Passionate about turning ideas into elegant, functional realities.</p>
+    <a href="https://github.com/nooligangadevi-eng" target="_blank" class="hero-cta">View GitHub <span>→</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="visual-border"></div>
+      <div class="visual-inner">
+        <span class="visual-monogram">GD</span>
+      </div>
+      <div class="visual-tag">Open to Opportunities</div>
+      <div class="visual-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <div class="about-grid reveal">
+    <div>
+      <h2 class="section-title">Building with <em>purpose</em> and curiosity</h2>
+      <p class="about-text">I'm Ganga Devi, a passionate student developer who believes great software is equal parts logic and craft. I approach every project as an opportunity to learn, solve meaningful problems, and create experiences that feel effortless to use.<br><br>Whether working on a solo project or collaborating with others, I bring careful attention to detail and a genuine love for the craft.</p>
+    </div>
+    <div class="about-facts">
+      <div class="fact-item">
+        <span class="fact-label">Status</span>
+        <span class="fact-value">Student</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-label">Focus</span>
+        <span class="fact-value">Software Development</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-label">GitHub</span>
+        <span class="fact-value">nooligangadevi-eng</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-label">Availability</span>
+        <span class="fact-value">Open to Collaborate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title reveal">Skills I bring to the <em>table</em></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <p class="skill-num">01</p>
+      <h3 class="skill-name">Frontend Dev</h3>
+      <p class="skill-desc">Building responsive, accessible interfaces with HTML, CSS, and JavaScript that delight users.</p>
+    </div>
+    <div class="skill-card">
+      <p class="skill-num">02</p>
+      <h3 class="skill-name">Programming</h3>
+      <p class="skill-desc">Writing clean, efficient code in Python, Java, or C with a focus on clarity and maintainability.</p>
+    </div>
+    <div class="skill-card">
+      <p class="skill-num">03</p>
+      <h3 class="skill-name">Problem Solving</h3>
+      <p class="skill-desc">Breaking down complex problems with analytical thinking and creative, pragmatic solutions.</p>
+    </div>
+    <div class="skill-card">
+      <p class="skill-num">04</p>
+      <h3 class="skill-name">Version Control</h3>
+      <p class="skill-desc">Proficient with Git and GitHub workflows for collaborative development and project management.</p>
+    </div>
+    <div class="skill-card">
+      <p class="skill-num">05</p>
+      <h3 class="skill-name">Learning</h3>
+      <p class="skill-desc">Rapidly acquiring new technologies and frameworks with curiosity and a growth mindset.</p>
+    </div>
+    <div class="skill-card">
+      <p class="skill-num">06</p>
+      <h3 class="skill-name">Collaboration</h3>
+      <p class="skill-desc">Working effectively in teams, communicating ideas clearly, and contributing meaningfully to shared goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title reveal">Selected <em>projects</em></h2>
+  <div class="projects-list reveal">
+    <a href="https://github.com/nooligangadevi-eng" target="_blank" class="project-item">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <h3 class="project-name">Portfolio Website</h3>
+        <p class="project-tags">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript</p>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+    <a href="https://github.com/nooligangadevi-eng" target="_blank" class="project-item">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <h3 class="project-name">GitHub Repository</h3>
+        <p class="project-tags">Explore all projects</p>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+    <a href="https://github.com/nooligangadevi-eng" target="_blank" class="project-item">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <h3 class="project-name">Open Source Contributions</h3>
+        <p class="project-tags">Collaboration &nbsp;·&nbsp; Community</p>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-inner reveal">
+    <div>
+      <h2 class="section-title">Let's create something <em>together</em></h2>
+      <p class="contact-text">I'm always open to new opportunities, collaborations, or simply a good conversation about technology and design. Feel free to reach out.</p>
+      <a href="https://github.com/nooligangadevi-eng" target="_blank" class="contact-link">View my GitHub →</a>
+    </div>
+    <div class="social-row">
+      <a href="https://github.com/nooligangadevi-eng" target="_blank" class="social-item">
+        <span class="social-label">GitHub</span>
+        <span class="social-handle">nooligangadevi-eng</span>
+      </a>
+      <div class="social-item">
+        <span class="social-label">Status</span>
+        <span class="social-handle">Available</span>
+      </div>
+      <div class="social-item">
+        <span class="social-label">Location</span>
+        <span class="social-handle">India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">&copy; 2025 Ganga Devi. All rights reserved.</p>
+  <p class="footer-sig">Crafted with care</p>
+</footer>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.opacity = '0'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.6'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
